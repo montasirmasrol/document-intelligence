@@ -1,0 +1,214 @@
+[
+  {
+    "id": "pdf-clean-1",
+    "filename": "cloud-invoice-101.pdf",
+    "category": "digital_pdf",
+    "sizeBytes": 1035,
+    "expectFailureCode": null,
+    "expectedInvoice": {
+      "invoiceNumber": "INV-2026-101",
+      "invoiceDate": "2026-03-12",
+      "supplierName": "Nimbus Cloud Corp",
+      "customerName": "Sterling Fintech",
+      "subtotal": 1200,
+      "taxAmount": 120,
+      "totalAmount": 1320,
+      "currency": "USD",
+      "lineItemCount": 2
+    },
+    "expectedFindingCodes": [],
+    "crossVerifyAgainstId": null
+  },
+  {
+    "id": "pdf-tax-mismatch-2",
+    "filename": "bad-math-invoice-102.pdf",
+    "category": "digital_pdf",
+    "sizeBytes": 950,
+    "expectFailureCode": null,
+    "expectedInvoice": {
+      "invoiceNumber": "INV-2026-102",
+      "invoiceDate": "2026-03-14",
+      "supplierName": "Apex Office Supplies",
+      "customerName": "Sterling Fintech",
+      "subtotal": 900,
+      "taxAmount": 90,
+      "totalAmount": 1050,
+      "currency": "USD",
+      "lineItemCount": 1
+    },
+    "expectedFindingCodes": [
+      "total_mismatch"
+    ],
+    "crossVerifyAgainstId": null
+  },
+  {
+    "id": "pdf-missing-fields-3",
+    "filename": "incomplete-receipt-103.pdf",
+    "category": "digital_pdf",
+    "sizeBytes": 694,
+    "expectFailureCode": null,
+    "expectedInvoice": {
+      "invoiceNumber": "RCPT-883",
+      "invoiceDate": null,
+      "supplierName": "Downtown Catering",
+      "customerName": null,
+      "subtotal": null,
+      "taxAmount": null,
+      "totalAmount": 185.5,
+      "currency": "USD",
+      "lineItemCount": 0
+    },
+    "expectedFindingCodes": [
+      "missing_required_field"
+    ],
+    "crossVerifyAgainstId": null
+  },
+  {
+    "id": "pdf-250pages-4",
+    "filename": "carrier-250page-statement.pdf",
+    "category": "multipage_pdf",
+    "sizeBytes": 79677,
+    "expectFailureCode": null,
+    "expectedInvoice": {
+      "invoiceNumber": "INV-LARGE-250",
+      "invoiceDate": "2026-05-01",
+      "supplierName": "Enterprise Carrier Grid",
+      "customerName": "Global Retail Group",
+      "subtotal": 20000,
+      "taxAmount": 2000,
+      "totalAmount": 22000,
+      "currency": "USD",
+      "lineItemCount": 2
+    },
+    "expectedFindingCodes": [],
+    "crossVerifyAgainstId": null
+  },
+  {
+    "id": "xlsx-multicol-5",
+    "filename": "industrial-parts-201.xlsx",
+    "category": "xlsx_invoice",
+    "sizeBytes": 17209,
+    "expectFailureCode": null,
+    "expectedInvoice": {
+      "invoiceNumber": "INV-2026-201",
+      "invoiceDate": "2026-04-02",
+      "supplierName": "Precision Dynamics",
+      "customerName": "Sterling Fintech",
+      "subtotal": 760,
+      "taxAmount": 76,
+      "totalAmount": 836,
+      "currency": "EUR",
+      "lineItemCount": 2
+    },
+    "expectedFindingCodes": [],
+    "crossVerifyAgainstId": null
+  },
+  {
+    "id": "xlsx-cross-mismatch-6",
+    "filename": "ap-control-schedule-101.xlsx",
+    "category": "xlsx_invoice",
+    "sizeBytes": 16315,
+    "expectFailureCode": null,
+    "expectedInvoice": {
+      "invoiceNumber": "INV-2026-101",
+      "invoiceDate": "2026-03-12",
+      "supplierName": "Nimbus Cloud Corp",
+      "subtotal": 1160,
+      "taxAmount": 120,
+      "totalAmount": 1280,
+      "currency": "USD"
+    },
+    "expectedFindingCodes": [
+      "cross_pdf_excel_mismatch"
+    ],
+    "crossVerifyAgainstId": "pdf-clean-1"
+  },
+  {
+    "id": "xls-legacy-7",
+    "filename": "legacy-freight-301.xls",
+    "category": "xls_legacy",
+    "sizeBytes": 4096,
+    "expectFailureCode": null,
+    "expectedInvoice": {
+      "invoiceNumber": "INV-2026-301",
+      "invoiceDate": "2026-04-18",
+      "supplierName": "Pacific Freight Lines",
+      "customerName": "Sterling Fintech",
+      "subtotal": 640,
+      "taxAmount": 32,
+      "totalAmount": 672,
+      "currency": "USD"
+    },
+    "expectedFindingCodes": [],
+    "crossVerifyAgainstId": null
+  },
+  {
+    "id": "csv-horizontal-8",
+    "filename": "saas-renewal-401.csv",
+    "category": "csv_horizontal",
+    "sizeBytes": 165,
+    "expectFailureCode": null,
+    "expectedInvoice": {
+      "invoiceNumber": "INV-2026-401",
+      "invoiceDate": "2026-05-10",
+      "supplierName": "ObservabilityCloud Inc",
+      "customerName": "Sterling Fintech",
+      "subtotal": 1500,
+      "taxAmount": 150,
+      "totalAmount": 1650,
+      "currency": "USD"
+    },
+    "expectedFindingCodes": [],
+    "crossVerifyAgainstId": null
+  },
+  {
+    "id": "csv-keyvalue-9",
+    "filename": "legal-retainer-402.csv",
+    "category": "csv_keyvalue",
+    "sizeBytes": 270,
+    "expectFailureCode": null,
+    "expectedInvoice": {
+      "invoiceNumber": "INV-2026-402",
+      "invoiceDate": "2026-05-11",
+      "supplierName": "whitman & Cole LLP",
+      "customerName": "Sterling Fintech",
+      "subtotal": 4600,
+      "taxAmount": 0,
+      "totalAmount": 4600,
+      "currency": "USD",
+      "lineItemCount": 2
+    },
+    "expectedFindingCodes": [],
+    "crossVerifyAgainstId": null
+  },
+  {
+    "id": "corrupt-pdf-10",
+    "filename": "corrupted-stream.pdf",
+    "category": "corrupt_negative",
+    "sizeBytes": 38,
+    "expectFailureCode": "CORRUPT_DOCUMENT",
+    "expectedInvoice": null,
+    "expectedFindingCodes": [],
+    "crossVerifyAgainstId": null
+  },
+  {
+    "id": "spoofed-ext-11",
+    "filename": "spoofed-image.pdf",
+    "category": "corrupt_negative",
+    "sizeBytes": 11,
+    "expectFailureCode": "UNSUPPORTED_TYPE",
+    "expectedInvoice": null,
+    "expectedFindingCodes": [],
+    "crossVerifyAgainstId": null
+  },
+  {
+    "id": "empty-csv-12",
+    "filename": "blank-upload.csv",
+    "category": "corrupt_negative",
+    "sizeBytes": 6,
+    "expectFailureCode": "EMPTY_DOCUMENT",
+    "expectedInvoice": null,
+    "expectedFindingCodes": [],
+    "crossVerifyAgainstId": null
+  }
+]

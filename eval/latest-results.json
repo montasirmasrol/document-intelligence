@@ -1,0 +1,196 @@
+{
+  "evaluatedAt": "2026-12-14T19:41:31.837Z",
+  "nodeVersion": "v22.13.0",
+  "platform": "win32-x64",
+  "provider": "mock (deterministic-v2)",
+  "datasetSize": 12,
+  "validDocuments": 9,
+  "negativeCorruptDocuments": 3,
+  "metrics": {
+    "overallFieldAccuracyPct": 100,
+    "numericMeanAbsoluteError": 0,
+    "lineItemRecallPct": 100,
+    "validationPrecisionPct": 100,
+    "validationRecallPct": 100,
+    "validDocumentSuccessRatePct": 100,
+    "unexpectedFailureRatePct": 0,
+    "corruptInputRejectionRatePct": 100,
+    "meanProcessingMs": 168.1,
+    "p50ProcessingMs": 7.09,
+    "p95ProcessingMs": 1739.63
+  },
+  "perFieldAccuracy": {
+    "invoiceNumber": {
+      "correct": 9,
+      "total": 9
+    },
+    "invoiceDate": {
+      "correct": 9,
+      "total": 9
+    },
+    "supplierName": {
+      "correct": 9,
+      "total": 9
+    },
+    "customerName": {
+      "correct": 8,
+      "total": 8
+    },
+    "currency": {
+      "correct": 9,
+      "total": 9
+    },
+    "subtotal": {
+      "correct": 9,
+      "total": 9
+    },
+    "taxAmount": {
+      "correct": 9,
+      "total": 9
+    },
+    "totalAmount": {
+      "correct": 9,
+      "total": 9
+    }
+  },
+  "documents": [
+    {
+      "id": "pdf-clean-1",
+      "filename": "cloud-invoice-101.pdf",
+      "category": "digital_pdf",
+      "pages": 1,
+      "outcome": "completed",
+      "durationMs": 1739.63,
+      "extractedInvoiceNumber": "INV-2026-101",
+      "extractedTotal": 1320,
+      "lineItemsExtracted": 2,
+      "findingCodes": []
+    },
+    {
+      "id": "pdf-tax-mismatch-2",
+      "filename": "bad-math-invoice-102.pdf",
+      "category": "digital_pdf",
+      "pages": 1,
+      "outcome": "needs_review",
+      "durationMs": 12.22,
+      "extractedInvoiceNumber": "INV-2026-102",
+      "extractedTotal": 1050,
+      "lineItemsExtracted": 1,
+      "findingCodes": [
+        "total_mismatch"
+      ]
+    },
+    {
+      "id": "pdf-missing-fields-3",
+      "filename": "incomplete-receipt-103.pdf",
+      "category": "digital_pdf",
+      "pages": 1,
+      "outcome": "needs_review",
+      "durationMs": 8.55,
+      "extractedInvoiceNumber": "RCPT-883",
+      "extractedTotal": 185.5,
+      "lineItemsExtracted": 0,
+      "findingCodes": [
+        "missing_required_field"
+      ]
+    },
+    {
+      "id": "pdf-250pages-4",
+      "filename": "carrier-250page-statement.pdf",
+      "category": "multipage_pdf",
+      "pages": 250,
+      "outcome": "completed",
+      "durationMs": 204.79,
+      "extractedInvoiceNumber": "INV-LARGE-250",
+      "extractedTotal": 22000,
+      "lineItemsExtracted": 2,
+      "findingCodes": []
+    },
+    {
+      "id": "xlsx-multicol-5",
+      "filename": "industrial-parts-201.xlsx",
+      "category": "xlsx_invoice",
+      "pages": 1,
+      "outcome": "completed",
+      "durationMs": 24.9,
+      "extractedInvoiceNumber": "INV-2026-201",
+      "extractedTotal": 836,
+      "lineItemsExtracted": 2,
+      "findingCodes": []
+    },
+    {
+      "id": "xlsx-cross-mismatch-6",
+      "filename": "ap-control-schedule-101.xlsx",
+      "category": "xlsx_invoice",
+      "pages": 1,
+      "outcome": "needs_review",
+      "durationMs": 4.47,
+      "extractedInvoiceNumber": "INV-2026-101",
+      "extractedTotal": 1280,
+      "lineItemsExtracted": 0,
+      "findingCodes": [
+        "cross_pdf_excel_mismatch"
+      ]
+    },
+    {
+      "id": "xls-legacy-7",
+      "filename": "legacy-freight-301.xls",
+      "category": "xls_legacy",
+      "pages": 1,
+      "outcome": "completed",
+      "durationMs": 7.91,
+      "extractedInvoiceNumber": "INV-2026-301",
+      "extractedTotal": 672,
+      "lineItemsExtracted": 0,
+      "findingCodes": []
+    },
+    {
+      "id": "csv-horizontal-8",
+      "filename": "saas-renewal-401.csv",
+      "category": "csv_horizontal",
+      "pages": 1,
+      "outcome": "completed",
+      "durationMs": 5.22,
+      "extractedInvoiceNumber": "INV-2026-401",
+      "extractedTotal": 1650,
+      "lineItemsExtracted": 0,
+      "findingCodes": []
+    },
+    {
+      "id": "csv-keyvalue-9",
+      "filename": "legal-retainer-402.csv",
+      "category": "csv_keyvalue",
+      "pages": 1,
+      "outcome": "completed",
+      "durationMs": 1.93,
+      "extractedInvoiceNumber": "INV-2026-402",
+      "extractedTotal": 4600,
+      "lineItemsExtracted": 2,
+      "findingCodes": []
+    },
+    {
+      "id": "corrupt-pdf-10",
+      "filename": "corrupted-stream.pdf",
+      "category": "corrupt_negative",
+      "outcome": "REJECTED (CORRUPT_DOCUMENT)",
+      "expectedFailureCode": "CORRUPT_DOCUMENT",
+      "durationMs": 7.09
+    },
+    {
+      "id": "spoofed-ext-11",
+      "filename": "spoofed-image.pdf",
+      "category": "corrupt_negative",
+      "outcome": "REJECTED (UNSUPPORTED_TYPE)",
+      "expectedFailureCode": "UNSUPPORTED_TYPE",
+      "durationMs": 0.11
+    },
+    {
+      "id": "empty-csv-12",
+      "filename": "blank-upload.csv",
+      "category": "corrupt_negative",
+      "outcome": "REJECTED (EMPTY_DOCUMENT)",
+      "expectedFailureCode": "EMPTY_DOCUMENT",
+      "durationMs": 0.35
+    }
+  ]
+}

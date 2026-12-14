@@ -1,0 +1,13 @@
+node_modules/
+.next/
+data/
+.env
+.env.*
+!.env.example
+coverage/
+.vitest/
+*.tsbuildinfo
+
+# Tesseract runtime language model cache
+*.traineddata
+*.traineddata.gz
