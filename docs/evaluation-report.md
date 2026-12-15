@@ -1,7 +1,7 @@
 # Evaluation Report — LedgerLens Document Intelligence
 
 > **Generated automatically from measured benchmark run (`npm run eval`)**
-> - **Timestamp:** `2026-12-14T19:41:31.837Z`
+> - **Timestamp:** `2026-12-15T05:11:19.341Z`
 > - **Runtime Environment:** Node.js `v22.13.0` on `win32-x64`
 > - **Active Extraction Provider:** `mock (deterministic-v2)`
 > - **Ground-Truth Manifest:** [`eval/ground-truth.json`](../eval/ground-truth.json) · **Raw Results:** [`eval/latest-results.json`](../eval/latest-results.json)
@@ -24,7 +24,7 @@ The evaluation corpus comprises **12 labeled documents** (9 valid business docum
 | **Valid Document Success Rate** | **100.00%** (9/9) |
 | **Unexpected Document Failure Rate** | **0.00%** (0/9) |
 | **Corrupt / Spoofed Input Catch Rate** | **100.00%** (3/3) |
-| **Processing Latency — Mean / p50 / p95** | **168.10 ms** / **7.09 ms** / **1739.63 ms** |
+| **Processing Latency — Mean / p50 / p95** | **114.04 ms** / **7.80 ms** / **1166.71 ms** |
 
 ## 3. Per-Field Accuracy Breakdown
 
@@ -43,18 +43,18 @@ The evaluation corpus comprises **12 labeled documents** (9 valid business docum
 
 | Document | Category | Pages / Sheets | Outcome | Latency |
 |---|---|---|---|---|
-| `cloud-invoice-101.pdf` | `digital_pdf` | 1 | `completed` | 1739.63 ms |
-| `bad-math-invoice-102.pdf` | `digital_pdf` | 1 | `needs_review` | 12.22 ms |
-| `incomplete-receipt-103.pdf` | `digital_pdf` | 1 | `needs_review` | 8.55 ms |
-| `carrier-250page-statement.pdf` | `multipage_pdf` | 250 | `completed` | 204.79 ms |
-| `industrial-parts-201.xlsx` | `xlsx_invoice` | 1 | `completed` | 24.9 ms |
-| `ap-control-schedule-101.xlsx` | `xlsx_invoice` | 1 | `needs_review` | 4.47 ms |
-| `legacy-freight-301.xls` | `xls_legacy` | 1 | `completed` | 7.91 ms |
-| `saas-renewal-401.csv` | `csv_horizontal` | 1 | `completed` | 5.22 ms |
-| `legal-retainer-402.csv` | `csv_keyvalue` | 1 | `completed` | 1.93 ms |
-| `corrupted-stream.pdf` | `corrupt_negative` | — | `REJECTED (CORRUPT_DOCUMENT)` | 7.09 ms |
-| `spoofed-image.pdf` | `corrupt_negative` | — | `REJECTED (UNSUPPORTED_TYPE)` | 0.11 ms |
-| `blank-upload.csv` | `corrupt_negative` | — | `REJECTED (EMPTY_DOCUMENT)` | 0.35 ms |
+| `cloud-invoice-101.pdf` | `digital_pdf` | 1 | `completed` | 1166.71 ms |
+| `bad-math-invoice-102.pdf` | `digital_pdf` | 1 | `needs_review` | 13.73 ms |
+| `incomplete-receipt-103.pdf` | `digital_pdf` | 1 | `needs_review` | 9.4 ms |
+| `carrier-250page-statement.pdf` | `multipage_pdf` | 250 | `completed` | 134.73 ms |
+| `industrial-parts-201.xlsx` | `xlsx_invoice` | 1 | `completed` | 15.72 ms |
+| `ap-control-schedule-101.xlsx` | `xlsx_invoice` | 1 | `needs_review` | 5.92 ms |
+| `legacy-freight-301.xls` | `xls_legacy` | 1 | `completed` | 7.8 ms |
+| `saas-renewal-401.csv` | `csv_horizontal` | 1 | `completed` | 3.97 ms |
+| `legal-retainer-402.csv` | `csv_keyvalue` | 1 | `completed` | 1.52 ms |
+| `corrupted-stream.pdf` | `corrupt_negative` | — | `REJECTED (CORRUPT_DOCUMENT)` | 8.58 ms |
+| `spoofed-image.pdf` | `corrupt_negative` | — | `REJECTED (UNSUPPORTED_TYPE)` | 0.07 ms |
+| `blank-upload.csv` | `corrupt_negative` | — | `REJECTED (EMPTY_DOCUMENT)` | 0.3 ms |
 
 ## 5. Known Boundaries & Provider Notes
 

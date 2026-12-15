@@ -1,5 +1,5 @@
 {
-  "evaluatedAt": "2026-12-14T19:41:31.837Z",
+  "evaluatedAt": "2026-12-15T05:11:19.341Z",
   "nodeVersion": "v22.13.0",
   "platform": "win32-x64",
   "provider": "mock (deterministic-v2)",
@@ -15,9 +15,9 @@
     "validDocumentSuccessRatePct": 100,
     "unexpectedFailureRatePct": 0,
     "corruptInputRejectionRatePct": 100,
-    "meanProcessingMs": 168.1,
-    "p50ProcessingMs": 7.09,
-    "p95ProcessingMs": 1739.63
+    "meanProcessingMs": 114.04,
+    "p50ProcessingMs": 7.8,
+    "p95ProcessingMs": 1166.71
   },
   "perFieldAccuracy": {
     "invoiceNumber": {
@@ -60,7 +60,7 @@
       "category": "digital_pdf",
       "pages": 1,
       "outcome": "completed",
-      "durationMs": 1739.63,
+      "durationMs": 1166.71,
       "extractedInvoiceNumber": "INV-2026-101",
       "extractedTotal": 1320,
       "lineItemsExtracted": 2,
@@ -72,7 +72,7 @@
       "category": "digital_pdf",
       "pages": 1,
       "outcome": "needs_review",
-      "durationMs": 12.22,
+      "durationMs": 13.73,
       "extractedInvoiceNumber": "INV-2026-102",
       "extractedTotal": 1050,
       "lineItemsExtracted": 1,
@@ -86,7 +86,7 @@
       "category": "digital_pdf",
       "pages": 1,
       "outcome": "needs_review",
-      "durationMs": 8.55,
+      "durationMs": 9.4,
       "extractedInvoiceNumber": "RCPT-883",
       "extractedTotal": 185.5,
       "lineItemsExtracted": 0,
@@ -100,7 +100,7 @@
       "category": "multipage_pdf",
       "pages": 250,
       "outcome": "completed",
-      "durationMs": 204.79,
+      "durationMs": 134.73,
       "extractedInvoiceNumber": "INV-LARGE-250",
       "extractedTotal": 22000,
       "lineItemsExtracted": 2,
@@ -112,7 +112,7 @@
       "category": "xlsx_invoice",
       "pages": 1,
       "outcome": "completed",
-      "durationMs": 24.9,
+      "durationMs": 15.72,
       "extractedInvoiceNumber": "INV-2026-201",
       "extractedTotal": 836,
       "lineItemsExtracted": 2,
@@ -124,7 +124,7 @@
       "category": "xlsx_invoice",
       "pages": 1,
       "outcome": "needs_review",
-      "durationMs": 4.47,
+      "durationMs": 5.92,
       "extractedInvoiceNumber": "INV-2026-101",
       "extractedTotal": 1280,
       "lineItemsExtracted": 0,
@@ -138,7 +138,7 @@
       "category": "xls_legacy",
       "pages": 1,
       "outcome": "completed",
-      "durationMs": 7.91,
+      "durationMs": 7.8,
       "extractedInvoiceNumber": "INV-2026-301",
       "extractedTotal": 672,
       "lineItemsExtracted": 0,
@@ -150,7 +150,7 @@
       "category": "csv_horizontal",
       "pages": 1,
       "outcome": "completed",
-      "durationMs": 5.22,
+      "durationMs": 3.97,
       "extractedInvoiceNumber": "INV-2026-401",
       "extractedTotal": 1650,
       "lineItemsExtracted": 0,
@@ -162,7 +162,7 @@
       "category": "csv_keyvalue",
       "pages": 1,
       "outcome": "completed",
-      "durationMs": 1.93,
+      "durationMs": 1.52,
       "extractedInvoiceNumber": "INV-2026-402",
       "extractedTotal": 4600,
       "lineItemsExtracted": 2,
@@ -174,7 +174,7 @@
       "category": "corrupt_negative",
       "outcome": "REJECTED (CORRUPT_DOCUMENT)",
       "expectedFailureCode": "CORRUPT_DOCUMENT",
-      "durationMs": 7.09
+      "durationMs": 8.58
     },
     {
       "id": "spoofed-ext-11",
@@ -182,7 +182,7 @@
       "category": "corrupt_negative",
       "outcome": "REJECTED (UNSUPPORTED_TYPE)",
       "expectedFailureCode": "UNSUPPORTED_TYPE",
-      "durationMs": 0.11
+      "durationMs": 0.07
     },
     {
       "id": "empty-csv-12",
@@ -190,7 +190,7 @@
       "category": "corrupt_negative",
       "outcome": "REJECTED (EMPTY_DOCUMENT)",
       "expectedFailureCode": "EMPTY_DOCUMENT",
-      "durationMs": 0.35
+      "durationMs": 0.3
     }
   ]
 }

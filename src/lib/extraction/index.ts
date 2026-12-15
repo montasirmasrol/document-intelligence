@@ -19,18 +19,10 @@ export {
 } from "./prompts";
 
 export function getExtractionProvider(): ExtractionProvider {
-  const configured = (process.env.LLM_PROVIDER ?? "auto").trim().toLowerCase();
+  const raw = (process.env.LLM_PROVIDER ?? "auto").trim();
+  const configured = raw.toLowerCase();
 
-  if (configured === "mock") {
-    return mockExtractionProvider;
-  }
-  if (configured === "gemini") {
-    return new GeminiExtractionProvider();
-  }
-  if (configured === "openai") {
-    return new OpenAIExtractionProvider();
-  }
-  if (configured === "auto") {
+  if (!configured || configured === "auto") {
     if (process.env.GEMINI_API_KEY) return new GeminiExtractionProvider();
     if (process.env.OPENAI_API_KEY) return new OpenAIExtractionProvider();
     if (process.env.LLM_API_KEY) {
@@ -40,8 +32,25 @@ export function getExtractionProvider(): ExtractionProvider {
     }
     return mockExtractionProvider;
   }
+  if (configured === "mock") {
+    return mockExtractionProvider;
+  }
+  if (configured === "gemini") {
+    return new GeminiExtractionProvider();
+  }
+  if (configured === "openai") {
+    return new OpenAIExtractionProvider();
+  }
 
-  throw new Error(
-    `Unsupported LLM_PROVIDER "${configured}". Supported values: mock, auto, gemini, openai.`
+  // Never echo raw LLM_PROVIDER values in errors/logs in case an API key was accidentally placed in LLM_PROVIDER
+  const looksLikeSecret =
+    raw.length > 16 || /^(?:sk-|aiza|rk-|pk-|eyj)/i.test(raw);
+  const safeLabel = looksLikeSecret ? "<redacted>" : configured.replace(/[^a-z0-9_-]/g, "");
+
+  throw Object.assign(
+    new Error(
+      `Unsupported LLM_PROVIDER (${safeLabel}). Set LLM_PROVIDER to one of: mock, auto, openai, gemini — and place your secret key in OPENAI_API_KEY or GEMINI_API_KEY.`
+    ),
+    { code: "INVALID_LLM_PROVIDER" }
   );
 }

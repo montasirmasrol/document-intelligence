@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   GeminiExtractionProvider,
   OpenAIExtractionProvider,
+  getExtractionProvider,
   parseAndValidateLlmJson,
 } from "@/lib/extraction";
 
@@ -134,5 +135,20 @@ describe("AI / LLM structured extraction schema & provider adapters", () => {
     await expect(provider.extract("Invoice text")).rejects.toMatchObject({
       code: "LLM_PROVIDER_ERROR",
     });
+  });
+
+  it("never leaks accidental secret values if an API key is mistakenly placed in LLM_PROVIDER", () => {
+    const prev = process.env.LLM_PROVIDER;
+    try {
+      process.env.LLM_PROVIDER = "sk-proj-super-secret-accidental-key-value-12345";
+      expect(() => getExtractionProvider()).toThrow(/<redacted>/);
+      try {
+        getExtractionProvider();
+      } catch (err) {
+        expect(String(err)).not.toContain("super-secret-accidental-key");
+      }
+    } finally {
+      process.env.LLM_PROVIDER = prev;
+    }
   });
 });

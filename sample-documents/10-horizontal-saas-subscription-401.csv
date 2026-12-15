@@ -1,0 +1,2 @@
+Invoice Number,Invoice Date,Supplier,Customer,Subtotal,Tax,Total,Currency
+INV-2026-401,2026-05-20,Datadog Observability SaaS,Sterling Fintech Corp,1500.00,150.00,1650.00,USD
